@@ -20,7 +20,10 @@
 		"collector",
 		"async"
 	],
-	"repository": "medikoo/memoizee",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/medikoo/memoizee.git"
+	},
 	"dependencies": {
 		"d": "^1.0.2",
 		"es5-ext": "^0.10.64",
