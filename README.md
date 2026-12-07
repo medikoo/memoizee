@@ -386,6 +386,9 @@ With _max_ option you can limit cache size, it's backed with [LRU algorithm](htt
 
 The _size_ relates purely to count of results we want to keep in cache, it doesn't relate to memory cost associated with cache value (but such feature is likely to be introduced with next version of memoizee).
 
+With `promise: true`, repeated calls with the same arguments can share a pending promise. A promise
+counts toward `max` once it fulfills, so `max: 2` can still leave more than two distinct promises pending.
+
 ```javascript
 memoized = memoize(fn, { max: 2 });
 
