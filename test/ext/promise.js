@@ -114,6 +114,49 @@ module.exports = function () {
 				}, 10);
 			},
 		},
+		"Pending cache replacement": {
+			"Reject after delete": function (a, d) {
+				var rejectOld;
+				var pending = new Promise(function (resolve, reject) { rejectOld = reject; });
+				var replacement = new Promise(function () { /* Keep the replacement pending. */ });
+				var mfn = memoize(function (key) { return pending; }, {
+					promise: "done",
+					primitive: true,
+				});
+
+				mfn("key");
+				mfn.delete("key");
+				pending = replacement;
+				mfn("key");
+				rejectOld(new Error("Old request failed"));
+				setTimeout(function () {
+					a(mfn._has("key"), true, "Keep the replacement cached");
+					d();
+				}, 20);
+			},
+			"Resolve after clear": function (a, d) {
+				var resolveOld, resolveNew, disposed;
+				var pending = new Promise(function (resolve) { resolveOld = resolve; });
+				var replacement = new Promise(function (resolve) { resolveNew = resolve; });
+				var mfn = memoize(function (key) { return pending; }, {
+					promise: "done",
+					primitive: true,
+					dispose: function (result) { disposed = result; },
+				});
+
+				mfn("key");
+				mfn.clear();
+				pending = replacement;
+				mfn("key");
+				resolveOld("old");
+				resolveNew("new");
+				setTimeout(function () {
+					mfn.delete("key");
+					a(disposed, "new", "Dispose only the replacement result");
+					d();
+				}, 20);
+			},
+		},
 		"Cancellation": {
 			Immediate: function (a, d) {
 				var mfn, fn, i = 0;
