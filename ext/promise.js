@@ -36,10 +36,10 @@ require("../lib/registered-extensions").promise = function (mode, conf) {
 			conf.emit("setasync", id, 1);
 			return;
 		}
-		waiting[id] = 1;
+		var pending = { count: 1 };
+		waiting[id] = pending;
 		promises[id] = promise;
 		var onSuccess = function (result) {
-			var count = waiting[id];
 			if (isFailed) {
 				throw new Error(
 					"Memoizee error: Detected unordered then|done & finally resolution, which " +
@@ -48,14 +48,14 @@ require("../lib/registered-extensions").promise = function (mode, conf) {
 						"Consider to rely on 'then' or 'done' mode instead."
 				);
 			}
-			if (!count) return; // Deleted from cache before resolved
+			if (waiting[id] !== pending) return; // Deleted or replaced before resolution
 			delete waiting[id];
 			cache[id] = result;
-			conf.emit("setasync", id, count);
+			conf.emit("setasync", id, pending.count);
 		};
 		var onFailure = function () {
 			isFailed = true;
-			if (!waiting[id]) return; // Deleted from cache (or succeed in case of finally)
+			if (waiting[id] !== pending) return; // Deleted, replaced or already resolved
 			delete waiting[id];
 			delete promises[id];
 			conf.delete(id);
@@ -108,7 +108,7 @@ require("../lib/registered-extensions").promise = function (mode, conf) {
 	conf.on("get", function (id, args, context) {
 		var promise;
 		if (waiting[id]) {
-			++waiting[id]; // Still waiting
+			++waiting[id].count; // Still waiting
 			return;
 		}
 		promise = promises[id];
