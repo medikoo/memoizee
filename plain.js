@@ -6,6 +6,8 @@ var callable      = require("es5-ext/object/valid-callable")
   , configure     = require("./lib/configure-map")
   , resolveLength = require("./lib/resolve-length");
 
+var hasOwnProperty = Object.prototype.hasOwnProperty;
+
 module.exports = function self(fn/*, options */) {
 	var options, length, conf;
 

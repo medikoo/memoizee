@@ -12,6 +12,7 @@ var objectMap     = require("es5-ext/object/map")
   , nextTick      = require("next-tick");
 
 var create = Object.create
+  , hasOwnProperty = Object.prototype.hasOwnProperty
   , supportedModes = primitiveSet("then", "then:finally", "done", "done:finally");
 
 require("../lib/registered-extensions").promise = function (mode, conf) {
