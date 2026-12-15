@@ -1,5 +1,6 @@
 /.editorconfig
 /.github
 /.testignore
+/eslint.config.js
 /test
 /benchmark

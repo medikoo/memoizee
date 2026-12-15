@@ -10,7 +10,10 @@ var aFrom        = require("es5-ext/array/from")
   , defineLength = require("es5-ext/function/_define-length")
   , nextTick     = require("next-tick");
 
-var slice = Array.prototype.slice, apply = Function.prototype.apply, create = Object.create;
+var slice = Array.prototype.slice
+  , apply = Function.prototype.apply
+  , create = Object.create
+  , hasOwnProperty = Object.prototype.hasOwnProperty;
 
 require("../lib/registered-extensions").async = function (tbi, conf) {
 	var waiting = create(null)
