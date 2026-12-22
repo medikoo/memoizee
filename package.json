@@ -64,6 +64,7 @@
 		"all": true,
 		"exclude": [
 			".github",
+			"benchmark/**",
 			"coverage/**",
 			"test/**",
 			"*.config.js"
