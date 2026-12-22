@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.4.18](https://github.com/medikoo/memoizee/compare/v0.4.17...v0.4.18) (2026-12-22)
+
+### Bug Fixes
+
+- Ignore settlements from replaced promises ([#150](https://github.com/medikoo/memoizee/issues/150)) ([431a199](https://github.com/medikoo/memoizee/commit/431a19948a679330751a46fbc64412202e72a533))
+- Do not rely on global `hasOwnProperty` ([c0be622](https://github.com/medikoo/memoizee/commit/c0be62282c43a7b61587d37f531c48b039c56039))
+
+### Maintenance Improvements
+
+- Bump dependencies ([97ac46d](https://github.com/medikoo/memoizee/commit/97ac46d4c208c55286a0df9170e580e98551aa70))
+- Upgrade `is-promise` to v4 ([7e488e9](https://github.com/medikoo/memoizee/commit/7e488e9d1e20e3228e57092f886d97a7d9c00040))
+
 ### [0.4.17](https://github.com/medikoo/memoizee/compare/v0.4.16...v0.4.17) (2024-05-24)
 
 ### Bug Fixes
