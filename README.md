@@ -413,8 +413,8 @@ memoized = memoize(fn, { dispose: function (value) { /*…*/ } });
 
 var foo3 = memoized("foo", 3);
 var bar7 = memoized("bar", 7);
-memoized.clear("foo", 3); // Dispose called with foo3 value
-memoized.clear("bar", 7); // Dispose called with bar7 value
+memoized.delete("foo", 3); // Dispose called with foo3 value
+memoized.delete("bar", 7); // Dispose called with bar7 value
 ```
 
 ### Benchmarks
