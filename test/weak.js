@@ -52,6 +52,27 @@ module.exports = function (t) {
 				d();
 			}, 100);
 		},
+		"Resolvers": function (a) {
+			var obj = {}, count = 0, memoized, result;
+			var resolvers = [
+				function (arg) { return arg === "object" ? obj : arg; }, Number, String,
+			];
+			var options = { resolvers: resolvers };
+			memoized = t(function (arg, x, y) {
+				a(arg, obj, "Resolved object");
+				++count;
+				return [x, y];
+			}, options);
+
+			result = memoized("object", "1", 2);
+			a.deep(result, [1, "2"], "Resolved arguments");
+			a(memoized(obj, 1, "2"), result, "Cached result");
+			a(count, 1, "Cached call count");
+			memoized.delete("object", "1", 2);
+			a.deep(memoized(obj, 1, "2"), [1, "2"], "After delete");
+			a(count, 2, "Call count after delete");
+			a(options.resolvers, resolvers, "Caller resolvers");
+		},
 		"Promise: Single arg": function (a, d) {
 			var obj = {}, ctx = {}, count = 0, err = new Error("Reject"), memoized;
 			memoized = t(
